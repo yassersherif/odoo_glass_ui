@@ -29,19 +29,3 @@ only.
 * **RTL**: the whole layout is built on logical properties, so the rail and the
   panel move to the right side in Arabic/Hebrew and the icons are not mirrored.
 
-## Technical notes
-
-* The sidebar is registered in the `main_components` registry, so the DOM of
-  the web client is not restructured: every core view keeps its own scrolling,
-  sticky headers and drag & drop.
-* The colour scheme is a `data-glass-theme` attribute on `<html>`, driven by
-  CSS custom properties; nothing is recompiled when the user switches.
-* Only three Python additions: a user preference (`glass_theme_mode`,
-  `glass_accent_color`), a settings field (`glass_accent_color`, stored as a
-  system parameter) and a small session-info / controller pair to expose the
-  accent and store the chosen colour scheme.
-* No core view or business field is modified.
-
-## License
-
-LGPL-3.
