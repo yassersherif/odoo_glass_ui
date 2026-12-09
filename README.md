@@ -29,3 +29,9 @@ only.
 * **RTL**: the whole layout is built on logical properties, so the rail and the
   panel move to the right side in Arabic/Hebrew and the icons are not mirrored.
 
+## تغيير اللون
+
+- لكل الشركة: Settings ← General Settings ← Backend Theme ← اختار اللون.
+- لمستخدم واحد: فورم المستخدم ← Preferences ← خانة الأكسنت.
+- بعد ما تغيّره اعمل Refresh للصفحة (القيمة بتوصل مع الـ session).
+
