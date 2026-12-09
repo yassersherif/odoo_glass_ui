@@ -1,0 +1,434 @@
+// ============================================================================
+// Glass UI Backend Theme — core components
+// ----------------------------------------------------------------------------
+// Only surfaces, radii and colours are touched: no layout rule of a core view
+// is altered, so scrolling, sticky headers and drag & drop keep working.
+// ============================================================================
+
+// -- buttons ----------------------------------------------------------------
+.btn-primary {
+    --bs-btn-bg: var(--glass-accent);
+    --bs-btn-border-color: var(--glass-accent);
+    --bs-btn-hover-bg: var(--glass-accent-strong);
+    --bs-btn-hover-border-color: var(--glass-accent-strong);
+    --bs-btn-active-bg: var(--glass-accent-strong);
+    --bs-btn-active-border-color: var(--glass-accent-strong);
+    --bs-btn-disabled-bg: var(--glass-accent);
+    --bs-btn-disabled-border-color: var(--glass-accent);
+    --bs-btn-color: var(--glass-accent-ink);
+    --bs-btn-hover-color: var(--glass-accent-ink);
+    --bs-btn-active-color: var(--glass-accent-ink);
+    --bs-btn-disabled-color: var(--glass-accent-ink);
+
+    border-radius: var(--glass-radius-sm);
+    box-shadow: 0 1px 2px rgba(20, 14, 32, 0.12), 0 8px 18px -12px var(--glass-accent-ring);
+    font-weight: 550;
+}
+
+.btn-secondary,
+.btn-light {
+    border-radius: var(--glass-radius-sm);
+}
+
+.btn {
+    &:focus-visible {
+        box-shadow: 0 0 0 3px var(--glass-accent-softer);
+    }
+}
+
+a {
+    color: var(--glass-accent);
+
+    &:hover {
+        color: var(--glass-accent-strong);
+    }
+}
+
+// -- cards / surfaces -------------------------------------------------------
+.o_list_renderer {
+    --ListRenderer-thead-bg-color: var(--glass-surface-2);
+
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow-sm);
+}
+
+.o_list_table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--glass-text);
+    --bs-table-border-color: var(--glass-border);
+
+    thead th {
+        background: var(--glass-surface-2);
+        color: var(--glass-text-muted);
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    tbody > tr > td {
+        border-color: var(--glass-border);
+    }
+
+    tbody > tr:hover > td {
+        background: var(--glass-accent-softer);
+    }
+
+    .o_data_row.o_data_row_selected > td,
+    .o_data_row.o_data_row_selected:hover > td {
+        background: var(--glass-accent-soft);
+    }
+}
+
+.o_kanban_renderer {
+    background: transparent;
+
+    .o_kanban_record {
+        background: var(--glass-surface);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--glass-radius);
+        box-shadow: var(--glass-shadow-sm);
+        transition: box-shadow 0.16s ease, border-color 0.16s ease;
+
+        &:hover {
+            border-color: var(--glass-border-strong);
+            box-shadow: var(--glass-shadow);
+        }
+    }
+
+    .o_kanban_group {
+        background: transparent;
+    }
+
+    .o_kanban_header {
+        color: var(--glass-text-muted);
+    }
+}
+
+.o_form_renderer {
+    background: transparent;
+
+    .o_form_sheet_bg {
+        background: transparent;
+        border: 0;
+    }
+
+    .o_form_sheet {
+        background: var(--glass-surface);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--glass-radius-lg);
+        box-shadow: var(--glass-shadow-sm);
+        padding: 24px 28px;
+    }
+
+    .o_form_statusbar {
+        background: transparent;
+        border-bottom: 0;
+        padding-inline: 4px;
+    }
+
+    .o_horizontal_separator {
+        color: var(--glass-text);
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+        text-transform: none;
+    }
+}
+
+// -- search panel -----------------------------------------------------------
+.o_search_panel {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow-xs);
+    margin-block: 2px 0;
+    padding-block: 10px;
+
+    .o_search_panel_section_header,
+    .o_search_panel_group_header {
+        color: var(--glass-text-faint);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .o_search_panel_item {
+        border-radius: var(--glass-radius-sm);
+
+        &:hover {
+            background: var(--glass-hover);
+        }
+
+        &.o_search_panel_item_selected,
+        &.active {
+            background: var(--glass-accent-soft);
+            color: var(--glass-accent);
+        }
+    }
+}
+
+// -- chatter ----------------------------------------------------------------
+.o-mail-Chatter,
+.o-mail-ChatterContainer {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow-sm);
+}
+
+.o-mail-ChatterContainer {
+    overflow: hidden;
+}
+
+.o-mail-Chatter-topbar {
+    background: transparent;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.o-mail-Thread .o-mail-Message {
+    border-radius: var(--glass-radius-sm);
+}
+
+// -- dropdowns, menus, dialogs ----------------------------------------------
+.dropdown-menu {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow-lg);
+    padding: 6px;
+
+    .dropdown-item {
+        border-radius: 8px;
+        color: var(--glass-text);
+        padding: 6px 10px;
+
+        &:hover,
+        &:focus,
+        &.focus {
+            background: var(--glass-hover);
+            color: var(--glass-text);
+        }
+
+        &.active,
+        &:active {
+            background: var(--glass-accent-soft);
+            color: var(--glass-accent);
+        }
+    }
+
+    .dropdown-divider {
+        border-color: var(--glass-border);
+    }
+
+    .dropdown-header {
+        color: var(--glass-text-faint);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+}
+
+.modal-content {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius-lg);
+    box-shadow: var(--glass-shadow-lg);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--glass-border);
+}
+
+.modal-backdrop.show {
+    opacity: 1;
+    background-color: var(--glass-scrim);
+    backdrop-filter: blur(2px);
+}
+
+// -- forms ------------------------------------------------------------------
+.form-control,
+.form-select {
+    background-color: var(--glass-surface);
+    border-color: var(--glass-border);
+    color: var(--glass-text);
+    border-radius: var(--glass-radius-sm);
+
+    &:focus {
+        background-color: var(--glass-surface);
+        border-color: var(--glass-accent-ring);
+        box-shadow: 0 0 0 3px var(--glass-accent-softer);
+        color: var(--glass-text);
+    }
+
+    &::placeholder {
+        color: var(--glass-text-faint);
+    }
+}
+
+// -- calendar / pivot -------------------------------------------------------
+.o_calendar_renderer {
+    .fc {
+        --fc-border-color: var(--glass-border);
+        --fc-today-bg-color: var(--glass-accent-softer);
+    }
+
+    .fc-col-header-cell {
+        background: var(--glass-surface-2);
+        color: var(--glass-text-muted);
+        font-size: 12px;
+        font-weight: 650;
+    }
+}
+
+// -- colour field (settings / user preferences) -----------------------------
+.o_glass_color {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 260px;
+
+    .o_glass_color_swatch {
+        width: 34px;
+        height: 32px;
+        padding: 2px;
+        border: 1px solid var(--glass-border);
+        border-radius: var(--glass-radius-sm);
+        background: var(--glass-surface);
+        cursor: pointer;
+    }
+
+    .o_glass_color_text {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 32px;
+        padding: 0 10px;
+        border: 1px solid var(--glass-border);
+        border-radius: var(--glass-radius-sm);
+        background: var(--glass-surface);
+        color: var(--glass-text);
+        font-size: 13px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        &:focus {
+            outline: none;
+            border-color: var(--glass-accent-ring);
+            box-shadow: 0 0 0 3px var(--glass-accent-softer);
+        }
+    }
+}
+
+// -- misc -------------------------------------------------------------------
+.o_pager {
+    color: var(--glass-text-muted);
+
+    .btn {
+        border-radius: 8px;
+        color: var(--glass-text-muted);
+    }
+}
+
+.badge.text-bg-light,
+.o_tag {
+    border-radius: 999px;
+}
+
+.o_notification_manager .o_notification {
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow);
+}
+
+// -- bidirectional text ------------------------------------------------------
+// A phone number is a run of digits with a leading "+". Digits are bidi-weak
+// and "+" is neutral, so in an RTL paragraph the number has no strong
+// character to anchor it and its groups are reordered ("1084 212 1012 20+").
+// Forcing an isolated LTR run keeps the number readable while the cell itself
+// stays right-aligned in RTL layouts.
+.o_field_phone,
+.o_field_phone a,
+.o_field_phone span,
+.o_phone_content,
+.o_field_email,
+.o_field_email a,
+.o_field_email span {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+[dir="rtl"] .o_field_phone,
+[dir="rtl"] .o_field_phone a,
+[dir="rtl"] .o_field_phone span,
+[dir="rtl"] .o_phone_content,
+[dir="rtl"] .o_field_email,
+[dir="rtl"] .o_field_email a,
+[dir="rtl"] .o_field_email span {
+    text-align: right;
+}
+
+
+// -- accent consistency ------------------------------------------------------
+// Core compiles its brand colour ($o-brand-primary, teal in 19.0) into literal
+// values on links, active tabs, primary buttons and switches. Everything that
+// carries that meaning is re-pointed at the runtime accent token, so changing
+// the accent colour in Settings moves links, tabs and buttons together.
+.o_web_client {
+    --bs-link-color: var(--glass-accent);
+    --bs-link-hover-color: var(--glass-accent-strong);
+    --bs-primary: var(--glass-accent);
+    --bs-primary-rgb: var(--glass-accent-rgb, 107, 47, 127);
+    --bs-focus-ring-color: var(--glass-accent-ring);
+
+    a:not(.btn):not(.dropdown-item):not(.page-link):not(.nav-link):not(.o_menu_brand):not(.badge):not(.list-group-item),
+    .o_field_widget a,
+    .o_data_cell a,
+    .o_kanban_record a,
+    .text-primary,
+    .o_field_widget .text-primary,
+    .breadcrumb-item a,
+    .breadcrumb-item.active {
+        color: var(--glass-accent-text) !important;
+    }
+
+    .btn-link {
+        --bs-btn-color: var(--glass-accent-text);
+        --bs-btn-hover-color: var(--glass-accent-text);
+        --bs-btn-active-color: var(--glass-accent-text);
+        color: var(--glass-accent-text);
+    }
+
+    .btn-primary {
+        --bs-btn-bg: var(--glass-accent);
+        --bs-btn-border-color: var(--glass-accent);
+        --bs-btn-hover-bg: var(--glass-accent-strong);
+        --bs-btn-hover-border-color: var(--glass-accent-strong);
+        --bs-btn-active-bg: var(--glass-accent-strong);
+        --bs-btn-active-border-color: var(--glass-accent-strong);
+        background-color: var(--glass-accent);
+        border-color: var(--glass-accent);
+    }
+
+    .nav-tabs .nav-link.active,
+    .nav-tabs .nav-link:hover,
+    .nav-tabs .nav-link:focus {
+        color: var(--glass-accent-text) !important;
+        border-bottom-color: var(--glass-accent) !important;
+    }
+
+    .form-check-input:checked {
+        background-color: var(--glass-accent);
+        border-color: var(--glass-accent);
+    }
+
+    .progress-bar {
+        background-color: var(--glass-accent);
+    }
+
+    ::selection {
+        background: var(--glass-accent-soft);
+    }
+}

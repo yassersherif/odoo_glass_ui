@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.odoo_glass_ui</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <div id="glass_ui_settings">
+                    <block title="Backend Theme" name="glass_ui_setting_container">
+                        <setting id="glass_accent_setting" string="Accent colour"
+                                 help="Colour used by the backend theme for buttons, links and highlights. Users can override it in their own preferences.">
+                            <field name="glass_accent_color" widget="glass_color" placeholder="#6B2F7F"/>
+                        </setting>
+                    </block>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="odoo_glass_ui.GlassColorField">
+        <div class="o_glass_color" t-att-class="{'o_glass_color_readonly': props.readonly}">
+            <input type="color"
+                   class="o_glass_color_swatch"
+                   t-att-value="swatchValue"
+                   t-att-disabled="props.readonly"
+                   t-on-input="onSwatchInput"
+                   aria-label="Colour"/>
+            <input type="text"
+                   class="o_glass_color_text"
+                   t-att-value="value"
+                   t-att-disabled="props.readonly"
+                   t-att-placeholder="props.placeholder || '#6b2f7f'"
+                   t-on-change="onTextInput"
+                   aria-label="Colour code"/>
+        </div>
+    </t>
+
+</templates>

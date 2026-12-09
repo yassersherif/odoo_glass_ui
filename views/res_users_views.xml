@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_glass_ui" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.odoo_glass_ui</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='other_preferences']" position="inside">
+                <field name="glass_theme_mode"/>
+                <field name="glass_accent_color" widget="glass_color" placeholder="Use the company colour"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

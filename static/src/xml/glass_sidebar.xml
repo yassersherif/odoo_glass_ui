@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="odoo_glass_ui.Sidebar">
+        <div class="o_glass_sidebar" t-att-class="{'o_glass_collapsed': state.collapsed}">
+            <nav class="o_glass_rail" aria-label="Applications">
+                <button class="o_glass_rail_btn o_glass_rail_home"
+                        t-att-class="{'o_glass_rail_btn_active': isAppsMode}"
+                        t-on-click="toggleApps"
+                        t-att-title="'All apps'"
+                        aria-label="All apps">
+                    <i class="oi oi-apps"/>
+                </button>
+                <div class="o_glass_rail_apps">
+                    <t t-foreach="apps" t-as="app" t-key="app.id">
+                        <button class="o_glass_rail_btn"
+                                t-att-class="{'o_glass_rail_btn_active': isCurrentApp(app)}"
+                                t-att-title="app.name"
+                                t-att-aria-label="app.name"
+                                t-att-data-menu-xmlid="app.xmlid"
+                                t-on-click="() => this.onAppClick(app)">
+                            <img t-if="app.webIconData" class="o_glass_app_icon" t-att-src="app.webIconData" t-att-alt="app.name"/>
+                            <span t-else="" class="o_glass_app_initial" t-esc="app.name[0]"/>
+                        </button>
+                    </t>
+                </div>
+                <div class="o_glass_rail_footer">
+                    <button class="o_glass_rail_btn o_glass_rail_toggle"
+                            t-on-click="toggleCollapsed"
+                            t-att-title="state.collapsed ? 'Expand menu' : 'Collapse menu'"
+                            t-att-aria-label="state.collapsed ? 'Expand menu' : 'Collapse menu'">
+                        <i class="oi" t-att-class="state.collapsed ? 'oi-arrow-right' : 'oi-arrow-left'"/>
+                    </button>
+                </div>
+            </nav>
+
+            <aside class="o_glass_panel" aria-label="Menu">
+                <div class="o_glass_panel_header">
+                    <div class="o_glass_panel_title">
+                        <img t-if="panelIcon" class="o_glass_panel_icon" t-att-src="panelIcon" t-att-alt="panelTitle"/>
+                        <span t-esc="panelTitle"/>
+                    </div>
+                    <button class="o_glass_panel_collapse oi oi-arrow-left"
+                            t-on-click="toggleCollapsed"
+                            title="Collapse menu"
+                            aria-label="Collapse menu"/>
+                </div>
+
+                <div class="o_glass_search">
+                    <i class="oi oi-search" aria-hidden="true"/>
+                    <input class="o_glass_search_input"
+                           type="text"
+                           t-att-value="state.search"
+                           t-on-input="onSearchInput"
+                           t-att-placeholder="searchPlaceholder"
+                           aria-label="Search"/>
+                    <button t-if="state.search" class="o_glass_search_clear oi oi-close"
+                            t-on-click="clearSearch"
+                            title="Clear"
+                            aria-label="Clear"/>
+                </div>
+
+                <div class="o_glass_panel_body">
+                    <t t-if="state.search">
+                        <div t-if="!searchResults.length" class="o_glass_empty" t-esc="'No result'"/>
+                        <t t-foreach="searchResults" t-as="result" t-key="result.item.id">
+                            <button class="o_glass_item o_glass_item_flat"
+                                    t-att-class="{'o_glass_item_active': isActive(result.item)}"
+                                    t-on-click="() => this.onMenuClick(result.item)">
+                                <span class="o_glass_item_label" t-esc="result.item.name"/>
+                                <span t-if="result.path" class="o_glass_item_path" t-esc="result.path"/>
+                            </button>
+                        </t>
+                    </t>
+                    <t t-elif="isAppsMode">
+                        <div class="o_glass_section_title" t-esc="'Apps'"/>
+                        <t t-foreach="apps" t-as="app" t-key="app.id">
+                            <button class="o_glass_app_item"
+                                    t-att-class="{'o_glass_item_active': isCurrentApp(app)}"
+                                    t-on-click="() => this.onAppClick(app)">
+                                <img t-if="app.webIconData" class="o_glass_app_item_icon" t-att-src="app.webIconData" t-att-alt="app.name"/>
+                                <span t-esc="app.name"/>
+                            </button>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <t t-call="odoo_glass_ui.Sidebar.Menu">
+                            <t t-set="items" t-value="appSections"/>
+                        </t>
+                    </t>
+                </div>
+            </aside>
+        </div>
+    </t>
+
+    <t t-name="odoo_glass_ui.Sidebar.Menu">
+        <t t-foreach="items" t-as="item" t-key="item.id">
+            <t t-if="item.childrenTree.length">
+                <div class="o_glass_section_title" t-esc="item.name"/>
+                <t t-call="odoo_glass_ui.Sidebar.Menu">
+                    <t t-set="items" t-value="item.childrenTree"/>
+                </t>
+            </t>
+            <t t-else="">
+                <button class="o_glass_item"
+                        t-att-class="{'o_glass_item_active': isActive(item)}"
+                        t-att-data-menu-xmlid="item.xmlid"
+                        t-on-click="() => this.onMenuClick(item)">
+                    <span class="o_glass_item_label" t-esc="item.name"/>
+                </button>
+            </t>
+        </t>
+    </t>
+
+</templates>

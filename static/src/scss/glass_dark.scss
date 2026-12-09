@@ -1,0 +1,539 @@
+// ============================================================================
+// Glass UI Backend Theme — dark mode
+// ----------------------------------------------------------------------------
+// The light theme is driven by the tokens; this file only corrects the core
+// components that carry compiled colours of their own.
+// ============================================================================
+
+html[data-glass-theme="dark"] {
+    color-scheme: dark;
+
+    // Odoo pins "color-scheme: bright" on the web client, which makes Chrome
+    // draw light scrollbars and native controls even in dark mode.
+    .o_web_client,
+    .o_content,
+    .o_action_manager {
+        color-scheme: dark;
+    }
+
+    // -- headings and record titles -----------------------------------------
+    // Core paints the form / record title with a near-black literal, which
+    // lands on the dark sheet. Headings inside the content area follow the
+    // dark text token instead.
+    .o_content h1,
+    .o_content h2,
+    .o_content h3,
+    .o_content h4,
+    .o_content h5,
+    .o_content h6,
+    .oe_title h1,
+    .oe_title h2,
+    .oe_title h3,
+    .oe_title > span,
+    .o_form_sheet h1,
+    .o_form_sheet h2,
+    .o_form_sheet h3,
+    .o_kanban_record h1,
+    .o_kanban_record h2,
+    .o_kanban_record_title,
+    .modal-title,
+    .modal-header h4,
+    .o_dialog .modal-title {
+        color: var(--glass-text) !important;
+    }
+
+    // -- every neutral button gets a dark surface ---------------------------
+    .btn:not(.btn-primary):not(.btn-link):not(.btn-danger) {
+        --bs-btn-bg: var(--glass-surface-2);
+        --bs-btn-border-color: var(--glass-border);
+        --bs-btn-color: var(--glass-text);
+        --bs-btn-hover-bg: var(--glass-surface-3);
+        --bs-btn-hover-border-color: var(--glass-border-strong);
+        --bs-btn-hover-color: var(--glass-text);
+        --bs-btn-active-bg: var(--glass-surface-3);
+        --bs-btn-active-color: var(--glass-text);
+        background-color: var(--glass-surface-2);
+        border-color: var(--glass-border);
+        color: var(--glass-text);
+    }
+
+    // -- status bar state buttons -------------------------------------------
+    .o_statusbar_status .btn,
+    .o_statusbar_status button,
+    .o_statusbar_status .o_arrow_button,
+    .o_statusbar_buttons .btn:not(.btn-primary):not(.btn-link) {
+        background-color: var(--glass-surface-2) !important;
+        border-color: var(--glass-border) !important;
+        color: var(--glass-text) !important;
+    }
+
+    // -- scrollbars ---------------------------------------------------------
+    // Chrome paints a white track unless the scrollbar colour is set on the
+    // scrolling element itself.
+    * {
+        scrollbar-color: var(--glass-border-strong) transparent;
+        scrollbar-width: thin;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--glass-border-strong);
+        border-radius: 8px;
+    }
+
+    .o_web_client {
+        color: var(--glass-text);
+    }
+
+    // -- navbar / systray ---------------------------------------------------
+    .o_main_navbar {
+        background: transparent;
+        border-bottom-color: transparent;
+
+        .o_menu_systray,
+        .o_menu_systray button,
+        .o_nav_entry,
+        .o_menu_brand,
+        .o_menu_toggle,
+        .o_navbar_breadcrumbs {
+            color: var(--glass-text-muted);
+        }
+
+        .o_menu_systray > .dropdown > .dropdown-toggle:hover,
+        .o_menu_systray > button:hover {
+            color: var(--glass-text);
+        }
+    }
+
+    // -- generic surfaces ---------------------------------------------------
+    .bg-white,
+    .bg-view,
+    .bg-100,
+    .o_bg_white {
+        background-color: var(--glass-surface) !important;
+    }
+
+    .bg-200 {
+        background-color: var(--glass-surface-2) !important;
+    }
+
+    .text-muted,
+    .text-secondary {
+        color: var(--glass-text-muted) !important;
+    }
+
+    .text-900,
+    .text-black,
+    .text-body {
+        color: var(--glass-text) !important;
+    }
+
+    .border,
+    .border-top,
+    .border-bottom,
+    .border-start,
+    .border-end {
+        border-color: var(--glass-border) !important;
+    }
+
+    hr {
+        border-color: var(--glass-border);
+    }
+
+    // -- tables -------------------------------------------------------------
+    .table {
+        --bs-table-color: var(--glass-text);
+        --bs-table-bg: transparent;
+        --bs-table-border-color: var(--glass-border);
+        --bs-table-striped-bg: var(--glass-surface-2);
+        --bs-table-hover-bg: var(--glass-hover);
+        --bs-table-hover-color: var(--glass-text);
+        color: var(--glass-text);
+    }
+
+    .o_list_renderer .o_list_table {
+        --bs-table-bg: transparent;
+        background-color: transparent;
+    }
+
+    .o_list_renderer .o_list_table tbody > tr:not(.o_selected_row) > td {
+        background-color: transparent;
+    }
+
+    .o_list_renderer,
+    .o_kanban_renderer .o_kanban_record,
+    .o_form_sheet,
+    .o_search_panel,
+    .o-mail-Chatter,
+    .dropdown-menu,
+    .modal-content {
+        background-color: var(--glass-surface);
+        border-color: var(--glass-border);
+        color: var(--glass-text);
+    }
+
+    .o_list_table thead th {
+        background-color: var(--glass-surface-2);
+        color: var(--glass-text-muted);
+    }
+
+    .o_list_table tbody > tr:hover > td {
+        background-color: var(--glass-hover);
+    }
+
+    .o_list_renderer .o_data_row > .o_data_cell,
+    .o_list_renderer .o_list_table tbody > tr > td,
+    .o_data_row .o_data_cell a,
+    .o_list_table tfoot td {
+        color: var(--glass-text);
+    }
+
+    .o_list_table thead th,
+    .o_list_table thead th .o_column_sortable {
+        color: var(--glass-text-muted);
+    }
+
+    .o_kanban_renderer .o_kanban_record,
+    .o_kanban_renderer .o_kanban_record a,
+    .o_kanban_renderer .o_kanban_record .o_kanban_record_title {
+        color: var(--glass-text);
+    }
+
+    .o_kanban_renderer .o_kanban_record:hover {
+        background-color: var(--glass-surface-2);
+    }
+
+    // -- form widgets -------------------------------------------------------
+    .form-control,
+    .form-select,
+    .o_input {
+        background-color: var(--glass-surface-2);
+        border-color: var(--glass-border);
+        color: var(--glass-text);
+
+        &:focus {
+            background-color: var(--glass-surface-2);
+            color: var(--glass-text);
+        }
+
+        &::placeholder {
+            color: var(--glass-text-faint);
+        }
+    }
+
+    .input-group-text {
+        background-color: var(--glass-surface-3);
+        border-color: var(--glass-border);
+        color: var(--glass-text-muted);
+    }
+
+    .btn-light,
+    .btn-secondary {
+        --bs-btn-bg: var(--glass-surface-2);
+        --bs-btn-border-color: var(--glass-border);
+        --bs-btn-color: var(--glass-text);
+        --bs-btn-hover-bg: var(--glass-surface-3);
+        --bs-btn-hover-border-color: var(--glass-border-strong);
+        --bs-btn-hover-color: var(--glass-text);
+        --bs-btn-active-bg: var(--glass-surface-3);
+        --bs-btn-active-color: var(--glass-text);
+    }
+
+    .btn-link {
+        color: var(--glass-text-muted);
+    }
+
+    // -- chatter ------------------------------------------------------------
+    .o-mail-Chatter-topbar,
+    .o-mail-Thread,
+    .o-mail-Composer {
+        background: transparent;
+        border-color: var(--glass-border);
+        color: var(--glass-text);
+    }
+
+    .o-mail-Message {
+        color: var(--glass-text);
+
+        &:hover {
+            background-color: var(--glass-hover);
+        }
+    }
+
+    .o-mail-Message-body,
+    .o-mail-Message-author {
+        color: var(--glass-text);
+    }
+
+    // -- calendar -----------------------------------------------------------
+    .o_calendar_renderer {
+        background: transparent;
+
+        .fc {
+            --fc-page-bg-color: transparent;
+            --fc-neutral-bg-color: var(--glass-surface-2);
+            --fc-list-event-hover-bg-color: var(--glass-hover);
+            color: var(--glass-text);
+        }
+
+        .fc-col-header-cell {
+            background: var(--glass-surface-2);
+        }
+
+        .fc-daygrid-day-number,
+        .fc-timegrid-axis {
+            color: var(--glass-text-muted);
+        }
+    }
+
+    // -- empty / placeholder states ----------------------------------------
+    .o_view_nocontent,
+    .o_nocontent_help {
+        color: var(--glass-text-muted);
+    }
+
+    .o_view_nocontent .o_nocontent_help h4,
+    .o_view_nocontent h4 {
+        color: var(--glass-text);
+    }
+
+    // -- notebook tabs ------------------------------------------------------
+    .nav-tabs,
+    .o_notebook .nav-tabs {
+        background: transparent;
+        border-color: var(--glass-border);
+
+        .nav-link {
+            background: transparent;
+            border-color: transparent;
+            color: var(--glass-text-muted);
+
+            &:hover {
+                background: var(--glass-hover);
+                color: var(--glass-text);
+            }
+
+            &.active {
+                background: var(--glass-surface-2);
+                border-color: var(--glass-border);
+                color: var(--glass-text);
+                box-shadow: inset 0 -2px 0 var(--glass-accent);
+            }
+        }
+    }
+
+    .o_notebook .tab-pane,
+    .o_notebook .o_group,
+    .o_notebook .o_inner_group {
+        background: transparent;
+    }
+
+    // -- chatter ------------------------------------------------------------
+    // any chatter sub-surface, including the sticky .o-mail-Chatter-top wrapper
+    .o-mail-ChatterContainer [class*="o-mail-Chatter"],
+    .o-mail-ChatterContainer [class*="o-mail-Thread"],
+    .o-mail-ChatterContainer [class*="o-mail-Composer"],
+    .o-mail-ChatterContainer [class*="o-mail-Message"],
+    .o-mail-ChatterContainer,
+    .o-mail-Chatter,
+    .o-mail-Chatter-top,
+    .o-mail-Chatter-topbar,
+    .o-mail-Chatter-content,
+    .o-mail-Thread,
+    .o-mail-Composer {
+        background: var(--glass-surface);
+        color: var(--glass-text);
+        border-color: var(--glass-border);
+    }
+
+    .o-mail-ChatterContainer,
+    .o-mail-Chatter {
+        border: 1px solid var(--glass-border);
+        border-radius: var(--glass-radius);
+    }
+
+    .o-mail-Chatter-top {
+        background-color: var(--glass-surface) !important;
+    }
+
+    .o-mail-Composer {
+        border-top: 1px solid var(--glass-border);
+    }
+
+    // -- status bar state pills (any tag core uses) --------------------------
+    .o_statusbar_status > *,
+    .o_statusbar_status .o_arrow_button,
+    .o_arrow_button_current {
+        background-color: var(--glass-surface-2) !important;
+        color: var(--glass-text) !important;
+        border-color: var(--glass-border) !important;
+    }
+
+    .o_statusbar_status .o_arrow_button_current {
+        color: var(--glass-accent) !important;
+        font-weight: 600;
+    }
+
+    // -- bootstrap light utilities used by core views ------------------------
+    .bg-white,
+    .bg-light,
+    .o_row_handle,
+    .table-light,
+    .table-light > *,
+    .list-group-item {
+        background-color: var(--glass-surface) !important;
+        color: var(--glass-text) !important;
+    }
+
+    .text-dark {
+        color: var(--glass-text) !important;
+    }
+
+    .border,
+    .border-top,
+    .border-bottom,
+    .border-start,
+    .border-end {
+        border-color: var(--glass-border) !important;
+    }
+
+    .o-mail-Composer-input,
+    .o-mail-Composer .o_input,
+    .o-mail-Message .o_input {
+        background: var(--glass-surface-2);
+        color: var(--glass-text);
+        border-color: var(--glass-border);
+    }
+
+    .o-mail-Chatter .btn,
+    .o-mail-ChatterContainer .btn,
+    .o-mail-Chatter-topbar .btn {
+        --bs-btn-bg: var(--glass-surface-2);
+        --bs-btn-border-color: var(--glass-border);
+        --bs-btn-color: var(--glass-text);
+        --bs-btn-hover-bg: var(--glass-surface-3);
+        --bs-btn-hover-border-color: var(--glass-border-strong);
+        --bs-btn-hover-color: var(--glass-text);
+        --bs-btn-active-bg: var(--glass-surface-3);
+        --bs-btn-active-color: var(--glass-text);
+        background-color: var(--glass-surface-2);
+        border-color: var(--glass-border);
+        color: var(--glass-text);
+    }
+
+    .o-mail-Message {
+        background: transparent;
+    }
+
+    .o-mail-Message:hover {
+        background: var(--glass-hover);
+    }
+
+    // -- control panel widgets ---------------------------------------------
+    .o_control_panel .btn,
+    .o_pager .btn,
+    .o_cp_switch_buttons .btn,
+    .o_control_panel .o_pager .btn {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--glass-text-muted);
+        box-shadow: none;
+
+        &:hover,
+        &.active,
+        &.show {
+            background-color: var(--glass-surface-2);
+            border-color: var(--glass-border);
+            color: var(--glass-text);
+        }
+
+        &:disabled,
+        &.disabled {
+            color: var(--glass-text-faint);
+            opacity: 0.6;
+        }
+    }
+
+    .o_pager,
+    .o_pager_counter,
+    .o_control_panel .o_pager_value,
+    .o_control_panel .o_pager_limit {
+        color: var(--glass-text-muted);
+    }
+
+    .o_control_panel .o_searchview,
+    .o_control_panel .o_cp_searchview .o_searchview {
+        background: var(--glass-surface-2);
+        border-color: var(--glass-border);
+    }
+
+    .o_control_panel .o_searchview_input {
+        color: var(--glass-text);
+    }
+
+    .o_searchview_autocomplete,
+    .o_searchview_autocomplete .o_menu_item,
+    .o_searchview_autocomplete .dropdown-item {
+        background: var(--glass-surface);
+        color: var(--glass-text);
+    }
+
+    .o_searchview_facet {
+        background: var(--glass-surface-3);
+        color: var(--glass-text);
+    }
+
+    // -- dialogs, pickers, notifications -----------------------------------
+    .modal-content,
+    .o_dialog .modal-content {
+        background: var(--glass-surface);
+        color: var(--glass-text);
+    }
+
+    .bootstrap-datetimepicker-widget,
+    .o_datetime_picker,
+    .datetimepicker-input,
+    .o_date_picker {
+        background: var(--glass-surface);
+        color: var(--glass-text);
+    }
+
+    .o_notification {
+        background: var(--glass-surface);
+        color: var(--glass-text);
+        border-color: var(--glass-border);
+    }
+
+    .o_list_renderer .o_list_table tfoot td {
+        background: var(--glass-surface-2);
+        color: var(--glass-text);
+    }
+
+    // -- scrollbars ---------------------------------------------------------
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--glass-border-strong);
+        border-radius: 8px;
+    }
+}

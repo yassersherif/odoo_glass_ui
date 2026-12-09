@@ -1,0 +1,375 @@
+// ============================================================================
+// Glass UI Backend Theme — app rail and menu panel
+// ============================================================================
+
+.o_glass_sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 1020;
+    display: flex;
+    width: var(--glass-nav-w);
+    background: var(--glass-nav-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    border-inline-end: 1px solid var(--glass-border);
+    transition: width 0.22s ease;
+
+    a,
+    button {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+// -- rail --------------------------------------------------------------------
+.o_glass_rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 var(--glass-rail-w);
+    width: var(--glass-rail-w);
+    padding-block: 12px 10px;
+    gap: 4px;
+    border-inline-end: 1px solid var(--glass-border);
+}
+
+.o_glass_rail_apps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-block: 4px;
+    width: 100%;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.o_glass_rail_btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--glass-radius);
+    background: transparent;
+    color: var(--glass-text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+        background: var(--glass-hover);
+        color: var(--glass-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--glass-accent-ring);
+        outline-offset: 2px;
+    }
+
+    &.o_glass_rail_btn_active {
+        background: var(--glass-accent-soft);
+        color: var(--glass-accent);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: -12px;
+            top: 50%;
+            translate: 0 -50%;
+            width: 3px;
+            height: 22px;
+            border-radius: 0 3px 3px 0;
+            background: var(--glass-accent);
+        }
+    }
+
+    i {
+        font-size: 20px;
+        line-height: 1;
+    }
+}
+
+.o_glass_app_icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.o_glass_app_initial {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.o_glass_rail_footer {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+
+// -- panel -------------------------------------------------------------------
+.o_glass_panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.o_glass_sidebar.o_glass_collapsed {
+    .o_glass_panel {
+        display: none;
+    }
+}
+
+.o_glass_panel_header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 12px 10px 16px;
+    min-height: 56px;
+}
+
+.o_glass_panel_title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--glass-text);
+
+    span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.o_glass_panel_icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.o_glass_panel_collapse {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--glass-text-faint);
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--glass-hover);
+        color: var(--glass-text);
+    }
+}
+
+.o_glass_search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0 14px 10px;
+    padding-inline: 30px 26px;
+    height: 34px;
+    border-radius: var(--glass-radius-sm);
+    background: var(--glass-surface-glass);
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:focus-within {
+        border-color: var(--glass-accent-ring);
+        box-shadow: 0 0 0 3px var(--glass-accent-softer);
+    }
+
+    > .oi {
+        position: absolute;
+        inset-inline-start: 9px;
+        font-size: 13px;
+        color: var(--glass-text-faint);
+    }
+}
+
+.o_glass_search_input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    color: var(--glass-text);
+
+    &::placeholder {
+        color: var(--glass-text-faint);
+    }
+}
+
+.o_glass_search_clear {
+    position: absolute;
+    inset-inline-end: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--glass-text-faint);
+    font-size: 10px;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--glass-hover);
+        color: var(--glass-text);
+    }
+}
+
+.o_glass_panel_body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 10px 18px;
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--glass-border-strong);
+        border-radius: 8px;
+    }
+}
+
+.o_glass_section_title {
+    padding: 14px 8px 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--glass-text-faint);
+}
+
+.o_glass_item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-block: 1px;
+    border: 0;
+    border-radius: var(--glass-radius-sm);
+    background: transparent;
+    color: var(--glass-text-muted);
+    font-size: 13.5px;
+    line-height: 1.35;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    &:hover {
+        background: var(--glass-hover);
+        color: var(--glass-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--glass-accent-ring);
+        outline-offset: 1px;
+    }
+
+    &.o_glass_item_active {
+        background: var(--glass-accent-soft);
+        color: var(--glass-accent);
+        font-weight: 600;
+    }
+}
+
+.o_glass_item_label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_glass_item_flat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+}
+
+.o_glass_item_path {
+    font-size: 11px;
+    color: var(--glass-text-faint);
+    font-weight: 400;
+}
+
+.o_glass_app_item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 10px;
+    margin-block: 1px;
+    border: 0;
+    border-radius: var(--glass-radius-sm);
+    background: transparent;
+    color: var(--glass-text-muted);
+    font-size: 13.5px;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--glass-hover);
+        color: var(--glass-text);
+    }
+
+    &.o_glass_item_active {
+        background: var(--glass-accent-soft);
+        color: var(--glass-accent);
+        font-weight: 600;
+    }
+}
+
+.o_glass_app_item_icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.o_glass_empty {
+    padding: 18px 10px;
+    font-size: 13px;
+    color: var(--glass-text-faint);
+    text-align: center;
+}
+
+// The sidebar is a desktop affordance: on narrow screens Odoo's own burger
+// menu takes over and the content area is not offset.
+@media (max-width: 991.98px) {
+    .o_glass_sidebar {
+        display: none;
+    }
+}

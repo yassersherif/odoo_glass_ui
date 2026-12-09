@@ -1,0 +1,113 @@
+// ============================================================================
+// Glass UI Backend Theme — design tokens
+// ----------------------------------------------------------------------------
+// Every colour of the theme is a CSS custom property so that the accent colour
+// can be changed at runtime (Settings > General Settings, or per user) and the
+// light / dark switch is instant, without recompiling any asset.
+// ============================================================================
+
+:root {
+    // -- accent ---------------------------------------------------------------
+    --glass-accent: #6b2f7f;
+    --glass-accent-rgb: 107, 47, 127;
+    // accent used as *text*; dark mode lightens it so it stays readable
+    --glass-accent-text: var(--glass-accent);
+    --glass-accent-ink: #ffffff;
+    --glass-accent-soft: color-mix(in srgb, var(--glass-accent) 12%, transparent);
+    --glass-accent-softer: color-mix(in srgb, var(--glass-accent) 7%, transparent);
+    --glass-accent-strong: color-mix(in srgb, var(--glass-accent) 86%, #000000);
+    --glass-accent-ring: color-mix(in srgb, var(--glass-accent) 35%, transparent);
+
+    // -- geometry -------------------------------------------------------------
+    --glass-rail-w: 74px;
+    --glass-panel-w: 268px;
+    --glass-nav-w: calc(var(--glass-rail-w) + var(--glass-panel-w));
+    --glass-radius-lg: 18px;
+    --glass-radius: 14px;
+    --glass-radius-sm: 10px;
+    --glass-gap: 14px;
+
+    // -- light palette --------------------------------------------------------
+    --glass-bg: #f4f3f8;
+    --glass-bg-image:
+        radial-gradient(1100px 620px at 0% -10%, color-mix(in srgb, var(--glass-accent) 10%, transparent), transparent 70%),
+        radial-gradient(900px 540px at 100% 0%, rgba(120, 140, 220, 0.10), transparent 65%),
+        linear-gradient(180deg, #f7f6fb 0%, #efedf5 100%);
+    --glass-surface: #ffffff;
+    --glass-surface-2: #f6f5fa;
+    --glass-surface-3: #eeecf4;
+    --glass-surface-glass: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(24, 18, 36, 0.08);
+    --glass-border-strong: rgba(24, 18, 36, 0.14);
+    --glass-text: #1d1826;
+    --glass-text-muted: #6c657a;
+    --glass-text-faint: #928ba0;
+    --glass-hover: rgba(24, 18, 36, 0.045);
+    --glass-shadow-xs: 0 1px 2px rgba(20, 14, 32, 0.05);
+    --glass-shadow-sm: 0 1px 2px rgba(20, 14, 32, 0.04), 0 6px 16px -10px rgba(20, 14, 32, 0.30);
+    --glass-shadow: 0 2px 4px rgba(20, 14, 32, 0.04), 0 14px 34px -18px rgba(20, 14, 32, 0.38);
+    --glass-shadow-lg: 0 24px 60px -22px rgba(20, 14, 32, 0.42);
+    --glass-nav-bg: rgba(255, 255, 255, 0.66);
+    --glass-scrim: rgba(20, 14, 32, 0.35);
+
+    // -- bootstrap bridges (light) -------------------------------------------
+    --bs-body-color: var(--glass-text);
+    --bs-body-bg: var(--glass-bg);
+    --bs-border-color: var(--glass-border);
+    --bs-secondary-bg: var(--glass-surface-2);
+    --bs-tertiary-bg: var(--glass-surface-3);
+    --bs-emphasis-color: var(--glass-text);
+    --bs-secondary-color: var(--glass-text-muted);
+}
+
+html[data-glass-sidebar="collapsed"] {
+    --glass-panel-w: 0px;
+}
+
+// -- dark palette ------------------------------------------------------------
+html[data-glass-theme="dark"] {
+    --glass-bg: #100d16;
+    --glass-bg-image:
+        radial-gradient(1100px 620px at 0% -10%, color-mix(in srgb, var(--glass-accent) 26%, transparent), transparent 70%),
+        radial-gradient(900px 540px at 100% 0%, rgba(80, 96, 190, 0.18), transparent 65%),
+        linear-gradient(180deg, #14101c 0%, #0d0a12 100%);
+    --glass-surface: #191521;
+    --glass-surface-2: #201b2b;
+    --glass-surface-3: #272132;
+    --glass-surface-glass: rgba(25, 21, 33, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-strong: rgba(255, 255, 255, 0.16);
+    --glass-text: #ece9f3;
+    --glass-text-muted: #a9a1ba;
+    --glass-text-faint: #8b8299;
+    --glass-hover: rgba(255, 255, 255, 0.06);
+    --glass-accent-soft: color-mix(in srgb, var(--glass-accent) 32%, transparent);
+    --glass-accent-softer: color-mix(in srgb, var(--glass-accent) 18%, transparent);
+    --glass-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --glass-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px -12px rgba(0, 0, 0, 0.8);
+    --glass-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+    --glass-shadow-lg: 0 28px 64px -24px rgba(0, 0, 0, 0.85);
+    --glass-nav-bg: rgba(22, 18, 30, 0.72);
+    --glass-scrim: rgba(0, 0, 0, 0.55);
+
+    --bs-body-color: var(--glass-text);
+    --bs-body-bg: var(--glass-bg);
+    --bs-border-color: var(--glass-border);
+    --bs-secondary-bg: var(--glass-surface-2);
+    --bs-tertiary-bg: var(--glass-surface-3);
+    --bs-emphasis-color: var(--glass-text);
+    --bs-secondary-color: var(--glass-text-muted);
+}
+
+// -- base --------------------------------------------------------------------
+html,
+body {
+    background-color: var(--glass-bg);
+}
+
+.o_web_client {
+    color: var(--glass-text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Noto Kufi Arabic", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
