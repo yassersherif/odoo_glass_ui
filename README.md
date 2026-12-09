@@ -33,5 +33,5 @@ only.
 
 - لكل الشركة: Settings ← General Settings ← Backend Theme ← اختار اللون.
 - لمستخدم واحد: فورم المستخدم ← Preferences ← خانة الأكسنت.
-- بعد ما تغيّره اعمل Refresh للصفحة (القيمة بتوصل مع الـ session).
+- بعد ما تغيّره اعمل Refresh للصفحة.
 
